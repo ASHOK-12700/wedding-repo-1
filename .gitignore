@@ -1,0 +1,49 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+dist-ssr/
+
+# TypeScript & Tool Caches / Logs
+*.tsbuildinfo
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & Local Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Unnecessary Raw Downloaded Archives & OS Metadata
+assets-pipeline/original-downloads/
+.DS_Store
+Thumbs.db
+
+# Unused 3D models & HDR environments (preserved locally, excluded from Git)
+public/assets/models/
+public/assets/environment/
+
+# Unused PBR material maps (retain only the 5 diffuse textures used in CSS)
+public/assets/materials/*
+!public/assets/materials/acg_Metal048A/
+public/assets/materials/acg_Metal048A/*
+!public/assets/materials/acg_Metal048A/Metal048A_1K-PNG_Color.png
+
+!public/assets/materials/ph_crepe_satin/
+public/assets/materials/ph_crepe_satin/*
+!public/assets/materials/ph_crepe_satin/crepe_satin_diff_1k.png
+
+!public/assets/materials/ph_floral_jacquard/
+public/assets/materials/ph_floral_jacquard/*
+!public/assets/materials/ph_floral_jacquard/floral_jacquard_diff_1k.png
+
+!public/assets/materials/ph_quatrefoil_jacquard_fabric/
+public/assets/materials/ph_quatrefoil_jacquard_fabric/*
+!public/assets/materials/ph_quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_1k.png
+
+!public/assets/materials/ph_rosewood_veneer1/
+public/assets/materials/ph_rosewood_veneer1/*
+!public/assets/materials/ph_rosewood_veneer1/rosewood_veneer1_diff_1k.png

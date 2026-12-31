@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stage 2B Visual Asset Review — Royal Telugu Destination Wedding</title>
+<style>
+  :root {
+    --gold: #C59B43;
+    --champagne: #E6CFA3;
+    --maroon: #4A0E1C;
+    --ivory: #F5EFE6;
+    --dark-brown: #1E1410;
+    --panel: #281B16;
+    --border: rgba(197, 155, 67, 0.35);
+    --green: #3D9970;
+    --red: #C0392B;
+    --amber: #D68910;
+    --slate: #7F8C8D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #2d1b17 0%, var(--dark-brown) 65%);
+    color: var(--ivory);
+    line-height: 1.45;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(30, 20, 16, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+  }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: var(--champagne);
+    font-weight: 600;
+  }
+  .subtitle {
+    font-size: 0.82rem;
+    color: rgba(245, 239, 230, 0.78);
+    margin-top: 2px;
+  }
+  .summary-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+  .pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ivory);
+  }
+  .scene-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .scene-nav a {
+    text-decoration: none;
+    color: var(--champagne);
+    background: rgba(74, 14, 28, 0.45);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    transition: background 0.15s;
+  }
+  .scene-nav a:hover { background: var(--maroon); }
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 20px 24px 64px;
+  }
+  .notice-banner {
+    background: rgba(74, 14, 28, 0.55);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 0.88rem;
+  }
+  .scene-section {
+    margin-bottom: 42px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(40, 27, 22, 0.75);
+    padding: 20px;
+  }
+  .scene-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .scene-header h2 {
+    margin: 0;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+  .scene-meta {
+    font-size: 0.8rem;
+    color: var(--champagne);
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: #1A110E;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card[data-decision="Approved"] { border-color: var(--green); box-shadow: 0 0 0 1px rgba(61,153,112,0.35); }
+  .card[data-decision="Reject"] { border-color: var(--red); opacity: 0.75; }
+  .card[data-decision="Replace"] { border-color: var(--amber); }
+  .thumb-box {
+    position: relative;
+    height: 185px;
+    background: linear-gradient(135deg, #251712 0%, #3b1721 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .fallback-box {
+    padding: 16px;
+    text-align: center;
+    color: var(--champagne);
+    font-size: 0.82rem;
+  }
+  .badge-row {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(20, 13, 10, 0.88);
+    border: 1px solid var(--border);
+    color: var(--champagne);
+    text-transform: uppercase;
+  }
+  .badge.ok { border-color: var(--green); color: #7ae5b3; }
+  .badge.warn { border-color: var(--amber); color: #f8c471; }
+  .badge.flag { border-color: var(--red); color: #f1948a; }
+  .card-body {
+    padding: 12px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8rem;
+  }
+  .card-title {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin: 0;
+  }
+  .meta-line { color: rgba(245, 239, 230, 0.82); }
+  .meta-line strong { color: var(--champagne); font-weight: 600; }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px 12px;
+    border-top: 1px solid rgba(197, 155, 67, 0.16);
+    background: rgba(30, 20, 16, 0.65);
+  }
+  .btn {
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--ivory);
+    padding: 5px 9px;
+    font-size: 0.74rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn:hover { background: var(--maroon); border-color: var(--gold); }
+  .btn.active-approve { background: #1e4d38; border-color: var(--green); color: #a9dfbf; }
+  .btn.active-reject { background: #5c1c16; border-color: var(--red); color: #f5b7b1; }
+  .btn.active-replace { background: #5e3d0a; border-color: var(--amber); color: #fad7a0; }
+  .btn.inspect { background: rgba(197, 155, 67, 0.18); color: var(--champagne); font-weight: 600; }
+
+  /* Single-slot 3D Inspector Modal */
+  #viewerModal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 6, 5, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  }
+  #viewerModal.open { display: flex; }
+  .modal-card {
+    width: min(980px, 100%);
+    height: min(640px, 90vh);
+    background: #1A110E;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--maroon);
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-top span { font-weight: 600; color: var(--champagne); font-size: 0.92rem; }
+  #viewerFrame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #000;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div>
+      <h1>Stage 2B Visual Asset Review — Royal Telugu Destination Wedding</h1>
+      <div class="subtitle">Locked Aesthetic: Royal Luxury + Authentic Telugu / South Indian Tradition • All items start <strong>UNAPPROVED</strong> • Single-Slot 3D Inspector</div>
+    </div>
+    <div class="summary-pills">
+      <span class="pill" id="statTotal">Cards: 0</span>
+      <span class="pill" id="statUnapproved">Unapproved: 0</span>
+      <span class="pill" id="statApproved">Approved: 0</span>
+      <span class="pill" id="statReplace">Replace/Reject: 0</span>
+      <button class="btn" onclick="resetDecisions()">Reset Decisions</button>
+    </div>
+  </div>
+  <nav class="scene-nav" id="sceneNav"></nav>
+</header>
+
+<main>
+  <div class="notice-banner">
+    <strong>Review Instructions:</strong> No external assets have been downloaded or approved on your behalf. Click <strong>Inspect 3D ↻</strong> on Sketchfab items to open the single shared WebGL inspector (keeps browser fast), inspect cultural fit vs. the locked Telugu/South Indian luxury aesthetic, and mark <em>Approve</em>, <em>Replace</em>, or <em>Reject</em>. External CGTrader listings remain flagged <code>UNVERIFIED</code> and excluded from download.
+  </div>
+  <div id="scenesContainer"></div>
+</main>
+
+<div id="viewerModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-top">
+      <span id="viewerTitle">3D Inspector</span>
+      <button class="btn" onclick="closeInspector()">Close Viewer ✕</button>
+    </div>
+    <iframe id="viewerFrame" title="Sketchfab Single 3D Inspector" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+const SCENES = [
+  {
+    id: "scene-1",
+    title: "Scene 1 — Royal Invitation (Z = +68m)",
+    meta: "Twilight Crest • Family Surnames • Golden Embers",
+    items: [
+      {
+        name: "Custom Telugu Floral Crest & Filigree Arch (CBM-01)",
+        cat: "F. Custom Blender",
+        status: "CUSTOM MODELING",
+        statusClass: "warn",
+        license: "Project-Owned",
+        polys: "≤8,000 tris | GLB",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Blender Sculpt: Lotus + Mango-leaf gold crest bezel (#C59B43) framing client surname typography.",
+        placement: "Focal emblem at Z = +65m, scroll 0.00–0.08",
+        opt: "Normal map bake onto low-poly bezel (1K KTX2)",
+        cultural: "Replaces European heraldic shields with authentic Telugu royal motifs."
+      },
+      {
+        name: "Metal048A — Brushed Antique Gold PBR",
+        cat: "D. Material (PBR)",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (ambientCG)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://ambientcg.com/view?id=Metal048A",
+        thumb: "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal048A.webp",
+        placement: "Crest filigree & typography rim accents",
+        opt: "Downscale 1K KTX2 (reused in Scenes 4, 5, 7)",
+        cultural: "Clean warm gold without weathered rust."
+      },
+      {
+        name: "Dikhololo Night HDRI Sky Dome",
+        cat: "D. Lighting HDRI",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "1K HDR / EXR",
+        sourceUrl: "https://polyhaven.com/a/dikhololo_night",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/dikhololo_night.png",
+        placement: "Ambient zenith & rim lighting for Scene 1 + Scene 8 terrace",
+        opt: "Pre-filtered 512x256 PMREM cubemap",
+        cultural: "Deep royal twilight sky contrasting antique gold highlights."
+      },
+      {
+        name: "Client Invitation Copy, Surnames & Monogram",
+        cat: "G. Client Pending",
+        status: "CLIENT PENDING",
+        statusClass: "flag",
+        license: "Client Owned",
+        polys: "Typography / SVG",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Awaiting Bride & Groom family surnames, wedding blessing text, and monogram initials.",
+        placement: "Centered Scene 1 HTML/WebGL overlay",
+        opt: "Crisp variable font + fallback",
+        cultural: "Zero placeholder couple names invented."
+      }
+    ]
+  },
+  {
+    id: "scene-2",
+    title: "Scene 2 — Royal Palace Entrance (Z = +36m • High Priority)",
+    meta: "Grand Palace Approach • Carved Doors • Mango-Leaf Toranam • Brass Lamps",
+    items: [
+      {
+        name: "3D Mysore Palace India",
+        cat: "A. Vista Architecture",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (Asadtafi)",
+        polys: "324,086 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/3d-mysore-palace-india-0b1eb56ce690487aa2adca98bc3e9d34",
+        sfUid: "0b1eb56ce690487aa2adca98bc3e9d34",
+        thumb: "https://media.sketchfab.com/models/0b1eb56ce690487aa2adca98bc3e9d34/thumbnails/06e92bc665394c1faf58614a2c652dae/d68470ed322f469a89dbac8136d6939e.jpeg",
+        placement: "Far luxury palace horizon landmark behind custom close-range gatehouse",
+        opt: "Heavy! Decimate LOD2 ≤65k tris desktop / ≤25k mobile; strip interiors",
+        cultural: "Authentic South Indian royal heritage palace grandeur."
+      },
+      {
+        name: "Ornate Wooden Door",
+        cat: "B. Arch Component",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (pvdadhich11)",
+        polys: "19,702 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/ornate-wooden-door-0bb65a68c0c24a968d242a56d7f9ac39",
+        sfUid: "0bb65a68c0c24a968d242a56d7f9ac39",
+        thumb: "https://media.sketchfab.com/models/0bb65a68c0c24a968d242a56d7f9ac39/thumbnails/4b4e26dd67ac42738982a841f3d5cd3a/dc192a7f5c664bd1bd77c842653c1c45.jpeg",
+        placement: "Mirrored double-leaf main portal (2.6m × 3.8m) swinging open at scroll 0.20",
+        opt: "Clean polycount; merge brass studs & pivot at outer jamb",
+        cultural: "Rich carved heritage hardwood door with traditional brass detail."
+      },
+      {
+        name: "Hindu Temple Pillar (Option 1 — rushatgames)",
+        cat: "B. Arch Component",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (rushatgames)",
+        polys: "162,904 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/hindu-temple-pillar-3603511f971e4379aa5ef9ec5b3b1052",
+        sfUid: "3603511f971e4379aa5ef9ec5b3b1052",
+        thumb: "https://media.sketchfab.com/models/3603511f971e4379aa5ef9ec5b3b1052/thumbnails/75ea2e8ef3284f289f3acf1ec8ff6f3e/e47c39d04baf49cf812a679aeceb9b63.jpeg",
+        placement: "Portico entrance colonnade & Scene 7 mandap pillars (InstancedMesh)",
+        opt: "Decimate to ≤18k LOD0 / ≤6.5k LOD1 + normal map bake",
+        cultural: "Authentic South Indian carved stone temple-palace column."
+      },
+      {
+        name: "FLOEWR GARLAND- toran",
+        cat: "C. Entrance Decor",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (lonewolf37)",
+        polys: "205,875 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/floewr-garland-toran-da8fc6650c66499481e6581dea8f3c19",
+        sfUid: "da8fc6650c66499481e6581dea8f3c19",
+        thumb: "https://media.sketchfab.com/models/da8fc6650c66499481e6581dea8f3c19/thumbnails/cd992bef52b04bf5a6066b5b82e4800b/62e9ca565166453386e216de022b5b49.jpeg",
+        placement: "Main palace doorway lintel & Scene 6 archway fringes",
+        opt: "Must decimate/bake to ≤6.5k strip + pair with procedural mango leaves",
+        cultural: "Traditional Indian marigold entrance toranam."
+      },
+      {
+        name: "Kerala Lamp LowPoly Nilavilakku",
+        cat: "C. Ceremonial Lamp",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (connect2vineeth)",
+        polys: "1,950 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/kerala-lamp-lowpoly-nilavilakku-08bf16615d7945ac9f457ac6b359f584",
+        sfUid: "08bf16615d7945ac9f457ac6b359f584",
+        thumb: "https://media.sketchfab.com/models/08bf16615d7945ac9f457ac6b359f584/thumbnails/b4bc4fd7fc4448cbbd53f84377b8337c/118f7e7044564ab5bcf64b9e3639a23b.jpeg",
+        placement: "Flanking entrance steps, Scene 6 path, Scene 7 mandap corners (InstancedMesh)",
+        opt: "Ready! Low-poly geometry + GLSL flicker flame sprite",
+        cultural: "Signature South Indian standing brass vilakku/deepam."
+      },
+      {
+        name: "Lotus Golden Urli",
+        cat: "C. Ceremonial Bowl",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (Ankush4135)",
+        polys: "37,692 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/lotus-golden-urli-7ff5a34eb08b496298cbe2fbf75e6aa4",
+        sfUid: "7ff5a34eb08b496298cbe2fbf75e6aa4",
+        thumb: "https://media.sketchfab.com/models/7ff5a34eb08b496298cbe2fbf75e6aa4/thumbnails/7827a61ea33b4f30af0e41b0c3a1ae3a/6ce40166d5f246e2a461f20bdd61d991.jpeg",
+        placement: "Courtyard entrance step pedestals & mandap perimeter",
+        opt: "Decimate to ≤8k tris; add flat water + floating petal instances",
+        cultural: "Classic South Indian lotus brass welcome vessel."
+      },
+      {
+        name: "Banana Tree (DJMiddi) & Banana Plant",
+        cat: "C. Traditional Flora",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (DJMiddi)",
+        polys: "3,332 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/banana-tree-7186ebfc24fc42c599f81713cd28d55e",
+        sfUid: "7186ebfc24fc42c599f81713cd28d55e",
+        thumb: "https://media.sketchfab.com/models/7186ebfc24fc42c599f81713cd28d55e/thumbnails/451e2226688f49f7b39a4521c29e574e/b39bec97ebab444fbbcc1819fbebfa51.jpeg",
+        placement: "Carved sandstone planters flanking entrance portico & mandap steps",
+        opt: "Very efficient polycount; place in twin symmetrical planters",
+        cultural: "Traditional auspicious Telugu wedding entrance framing."
+      },
+      {
+        name: "kolam model 1",
+        cat: "C / E. Floor Art Ref",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (neechalkaran)",
+        polys: "26,856 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/kolam-model-1-9a9951fc125541c1a9d331a3c59c4d3b",
+        sfUid: "9a9951fc125541c1a9d331a3c59c4d3b",
+        thumb: "https://media.sketchfab.com/models/9a9951fc125541c1a9d331a3c59c4d3b/thumbnails/ab34128a167445e1a5d8d3aad9611586/2163daba15d04088abd03f6c5ff604e1.jpeg",
+        placement: "Main threshold forecourt before doors",
+        opt: "Bake to crisp alpha+normal decal (2 tris) instead of 26.8k tube mesh",
+        cultural: "Authentic Telugu muggu / South Indian kolam threshold."
+      },
+      {
+        name: "Sandstone Blocks 08 + Venice Sunset HDRI",
+        cat: "D. Material & Lighting",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "PBR + HDRI",
+        sourceUrl: "https://polyhaven.com/a/sandstone_blocks_08",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/sandstone_blocks_08.png",
+        placement: "Courtyard walls, portico arch & golden-hour sunlight dome",
+        opt: "1K–2K KTX2 shared across Scene 2 & Scene 8",
+        cultural: "Warm royal destination sandstone facade."
+      },
+      {
+        name: "Custom Forecourt + Procedural Maamidi Aaku Toranam (CBM-02)",
+        cat: "E/F. Custom + Procedural",
+        status: "CUSTOM MODELING",
+        statusClass: "warn",
+        license: "Project-Owned",
+        polys: "≤28k tris + ~4k instanced",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Blender gatehouse steps & courtyard + Three.js InstancedMesh fresh mango leaves across lintel.",
+        placement: "Z = +36m portal bay bridging Scene 1 to Scene 3",
+        opt: "Cycles baked twilight bounce UV2",
+        cultural: "Solves lack of closed spline-aligned South Indian exterior shell."
+      },
+      {
+        name: "Ancient Rajmahal (Flagged Exclusion)",
+        cat: "A. Evaluated / Excluded",
+        status: "FLAGGED / REPLACE",
+        statusClass: "flag",
+        license: "CC BY 4.0 (Meha8698)",
+        polys: "499,995 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/ancient-rajmahal-royal-palace-abb617d43d73404a9c5b32dd6f671c51",
+        sfUid: "abb617d43d73404a9c5b32dd6f671c51",
+        thumb: "https://media.sketchfab.com/models/abb617d43d73404a9c5b32dd6f671c51/thumbnails/364245a96aa54dacb7747e0acaa176d4/96754b3d080e4f0d960f2c3029bf04fc.jpeg",
+        placement: "Not placed — logged for audit transparency",
+        opt: "Heavy (500k)",
+        cultural: "CULTURAL MISMATCH: North Indian Rajput/Mughal domes instead of Telugu/South Indian style."
+      }
+    ]
+  },
+  {
+    id: "scene-3",
+    title: "Scene 3 — Grand Wedding Hall (Z = +10m)",
+    meta: "Royal Hall Architecture • Chandeliers • Silk Seating • Wedding Date & Venue Info",
+    items: [
+      {
+        name: "Dharbarhall (Structural Reference / Evaluation)",
+        cat: "A. Partial Env Ref",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (Suren_00005)",
+        polys: "32,526 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/dharbarhall-00f6e632bce242acb0d5a0470c290ef7",
+        sfUid: "00f6e632bce242acb0d5a0470c290ef7",
+        thumb: "https://media.sketchfab.com/models/00f6e632bce242acb0d5a0470c290ef7/thumbnails/867df62fac29459799a435990aa318e3/e3a641dcc97c45a98b356c371eddc81b.jpeg",
+        placement: "Inspect in 3D viewer as South Indian Durbar Hall layout reference for Custom Hall CBM-03",
+        opt: "Fixed doorways do not align to X=±9m suites; use CBM-03 custom shell for production",
+        cultural: "Authentic South Indian Mysore-style pillared hall proportion."
+      },
+      {
+        name: "Hindu Temple Pillar (Option 2 — enentee)",
+        cat: "B. Arch Component",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (enentee)",
+        polys: "161,841 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/hindu-temple-pillar-d9c4f0632b614e4e9bb058083632775a",
+        sfUid: "d9c4f0632b614e4e9bb058083632775a",
+        thumb: "https://media.sketchfab.com/models/d9c4f0632b614e4e9bb058083632775a/thumbnails/46e67e38e4e4461a8f731c9cf64ae22e/e98fa0a3616c4f149d0fbbcc03bb61b8.jpeg",
+        placement: "Hall grand colonnade flanking central marble aisle (InstancedMesh)",
+        opt: "Decimate ≤15k LOD0 + ≤5k LOD1, shared stone trim",
+        cultural: "Authentic Dravidian carved hall columns."
+      },
+      {
+        name: "Chandelier 02 & Chandelier 03",
+        cat: "C. Hero Lighting",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "21,514 / 29,301 polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/Chandelier_02",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/Chandelier_02.png",
+        placement: "Suspended along coffered hall bays (3–5 instances)",
+        opt: "Reduce crystal subdivs ≤10k/instance; swap refractive glass for fake env glint on mobile",
+        cultural: "Grand heritage palace chandelier warmth."
+      },
+      {
+        name: "Puja Ghanti – Traditional Indian Ritual Bell",
+        cat: "C. Traditional Accent",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (akshay-chavan)",
+        polys: "68,716 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/puja-ghanti-traditional-indian-ritual-bell-7f310d66a1ab485fa932d7f62e4e8b79",
+        sfUid: "7f310d66a1ab485fa932d7f62e4e8b79",
+        thumb: "https://media.sketchfab.com/models/7f310d66a1ab485fa932d7f62e4e8b79/thumbnails/d88c1ba7aa964bd282d21ed0131a97a2/265bd93217f34374bc777d8e090f5d62.jpeg",
+        placement: "Hanging brass chains under side arches & Scene 7 mandap eaves",
+        opt: "Decimate ≤6k tris + GPU instance",
+        cultural: "Authentic South Indian hanging ceremonial brass bells."
+      },
+      {
+        name: "Sofa 01 + ArmChair 01 + Ottoman 01 (Silk Re-Skinned)",
+        cat: "C. Lounge Seating",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "4.1k / 5.6k / 4.2k polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/Sofa_01",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/Sofa_01.png",
+        placement: "Hall VIP seating alcoves (re-skinned with Floral Jacquard maroon silk)",
+        opt: "Low poly ready; zero modern minimalism",
+        cultural: "Re-skinned in Deep Royal Maroon jacquard silk + dark teak frame."
+      },
+      {
+        name: "Floral Jacquard & Quatrefoil Silk PBR",
+        cat: "D. Textile PBR",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://polyhaven.com/a/floral_jacquard",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/floral_jacquard.png",
+        placement: "Seating upholstery, hall canopy valances & bolsters",
+        opt: "1K KTX2 tinted to #4A0E1C & #C59B43",
+        cultural: "Authentic Kanjeevaram-inspired woven silk brocade sheen."
+      },
+      {
+        name: "Marble Mosaic Tiles & Marble021",
+        cat: "D. Floor PBR",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven / ambientCG)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://polyhaven.com/a/marble_mosaic_tiles",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/marble_mosaic_tiles.png",
+        placement: "Grand Wedding Hall central aisle & border inlay",
+        opt: "2K KTX2 desktop / 1K mobile",
+        cultural: "Polished heritage marble flooring."
+      },
+      {
+        name: "Custom Wedding Hall Shell (CBM-03) + Client Event Info",
+        cat: "F/G. Custom + Client",
+        status: "CUSTOM + PENDING",
+        statusClass: "flag",
+        license: "Project / Client",
+        polys: "≤45,000 tris + HUD",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Blender Hall Shell linking Entrance to West Groom Portal, East Bride Portal & North Corridor. Date/Venue HUD pending client details.",
+        placement: "Z = +10m hero hall spine",
+        opt: "2K Cycles GI lightmap (UV2)",
+        cultural: "Preserves exact Stage 1 spline clearances."
+      }
+    ]
+  },
+  {
+    id: "scene-4",
+    title: "Scene 4 — Groom Room (X = -9m, Z = -4m)",
+    meta: "Royal Teak Dressing Suite • Wardrobe • Console • Groom Portrait & Family Info",
+    items: [
+      {
+        name: "Antique Wardrobe (matejbiskup97)",
+        cat: "C. Suite Furniture",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (matejbiskup97)",
+        polys: "8,372 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/antique-wardrobe-9e194868da754d55afc876127dc8f74b",
+        sfUid: "9e194868da754d55afc876127dc8f74b",
+        thumb: "https://media.sketchfab.com/models/9e194868da754d55afc876127dc8f74b/thumbnails/56d040fdc5b44fafa89007cd83be1cfc/5d3ff36ddaf04fac9f0fee37691f1b1a.jpeg",
+        placement: "Groom suite west wall (or alternative kuuttisiitonen 2.4k wardrobe)",
+        opt: "Retint varnish to warm South Indian teak",
+        cultural: "Classic carved dark wood wardrobe; rejects Scandinavian modern closets."
+      },
+      {
+        name: "Classic Console 01 + Dressing Table (emelyarules)",
+        cat: "C. Dressing Area",
+        status: "VERIFIED CC0 / CC BY",
+        statusClass: "ok",
+        license: "CC0 (Poly Haven) / CC BY 4.0",
+        polys: "7,566 / 13,416 faces",
+        sourceUrl: "https://polyhaven.com/a/ClassicConsole_01",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/ClassicConsole_01.png",
+        placement: "Groom dressing mirror wall console",
+        opt: "Tint brass hardware to #C59B43; pair with conditional 512px mirror shader",
+        cultural: "Dignified royal teak-and-brass suite console."
+      },
+      {
+        name: "Carved Wooden Elephant",
+        cat: "C. Heritage Prop",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "2,752 polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/carved_wooden_elephant",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/carved_wooden_elephant.png",
+        placement: "Tabletop sculptural accent on Groom Console",
+        opt: "Ready! Extremely light",
+        cultural: "Traditional South Indian carved wooden elephant motif."
+      },
+      {
+        name: "Pooja / Aarti Thali",
+        cat: "C. Ceremonial Prop",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (kreedadev)",
+        polys: "9,303 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/pooja-aarti-thali-indian-worship-plate-3d-80d655bc4751404bac1f9300f735c5fe",
+        sfUid: "80d655bc4751404bac1f9300f735c5fe",
+        thumb: "https://media.sketchfab.com/models/80d655bc4751404bac1f9300f735c5fe/thumbnails/50d9591675eb48e8a939376f8b3bb53e/eb518d36a8434b5eaed1cdee91f17fc8.jpeg",
+        placement: "Ceremonial brass tray on side nightstand",
+        opt: "Ready! Compress texture to 512px",
+        cultural: "Authentic Indian ceremonial brass preparation tray."
+      },
+      {
+        name: "Brass Candleholders",
+        cat: "C. Warm Lighting",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "41,936 polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/brass_candleholders",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/brass_candleholders.png",
+        placement: "Console tabletop accent flanking mirror",
+        opt: "Decimate ≤8k tris before export",
+        cultural: "Antique brass warm tabletop illumination."
+      },
+      {
+        name: "Teak Veneer & Herringbone Parquet",
+        cat: "D. Wood PBR",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://polyhaven.com/a/teak_veneer",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png",
+        placement: "Groom room wainscoting, door trim & wood floor",
+        opt: "1K KTX2 shared across Scene 4 & 8",
+        cultural: "Rich South Indian heirloom teak warmth."
+      },
+      {
+        name: "Custom Groom Suite Shell (CBM-04) + Portrait Frame (CBM-09) + Client Photo",
+        cat: "F/G. Shell + Client",
+        status: "CUSTOM + PENDING",
+        statusClass: "flag",
+        license: "Project / Client",
+        polys: "≤25,000 tris",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Groom Suite enclosure connecting to Hall West portal + 3:4 brass portrait frame awaiting client's actual Groom photo & family details.",
+        placement: "X = -9m, Z = -4m (scroll 0.38–0.49)",
+        opt: "1K baked lightmap; disable reflector RT on mobile",
+        cultural: "No fabricated portraits or invented family lineage."
+      }
+    ]
+  },
+  {
+    id: "scene-5",
+    title: "Scene 5 — Bride Room (X = +9m, Z = -18m)",
+    meta: "Bridal Suite • Ornate Vanity & Mirror • Jasmine & Pattu Silk • Bride Portrait",
+    items: [
+      {
+        name: "Victorian dressing table (Option 1)",
+        cat: "C. Bridal Vanity",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (stanislau.see)",
+        polys: "22,485 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/victorian-dressing-table-0bef89aafd31423ab9c5b4dcf9c5aba9",
+        sfUid: "0bef89aafd31423ab9c5b4dcf9c5aba9",
+        thumb: "https://media.sketchfab.com/models/0bef89aafd31423ab9c5b4dcf9c5aba9/thumbnails/dfee271285074f3fa23553b964089a31/9273a0b0ee724c2eaa781f5776a11753.jpeg",
+        placement: "Hero bridal dressing table facing soft spotlight",
+        opt: "Decimate slightly ≤15k; tint dark rosewood + gold inlay",
+        cultural: "Ornate heirloom palace mirror & carving."
+      },
+      {
+        name: "Late 1800s French Vanity Desk (Option 2)",
+        cat: "C. Bridal Vanity Alt",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (Mad_Lobster_Workshop)",
+        polys: "27,474 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/late-1800s-french-vanity-desks-dressing-tables-b4193e4ae59b4756a9988d5ee1770a0e",
+        sfUid: "b4193e4ae59b4756a9988d5ee1770a0e",
+        thumb: "https://media.sketchfab.com/models/b4193e4ae59b4756a9988d5ee1770a0e/thumbnails/15779e25a2e24f4595d084e4930f6213/5b47d36e8fb94fdda4b867c84ceb7bbe.jpeg",
+        placement: "Alternate ornate vanity option for visual user selection",
+        opt: "Decimate ≤15k tris",
+        cultural: "Heritage sculpted furniture aesthetic."
+      },
+      {
+        name: "Antique Wardrobe (DarrenMcnerney3D)",
+        cat: "C. Bridal Wardrobe",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (DarrenMcnerney3D)",
+        polys: "9,224 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/antique-wardrobe-d9892e64d3194bc3843be84ecf589b1c",
+        sfUid: "d9892e64d3194bc3843be84ecf589b1c",
+        thumb: "https://media.sketchfab.com/models/d9892e64d3194bc3843be84ecf589b1c/thumbnails/6b8bb789bf1a4e19a6b5ae969359cfab/adaf9e2ea45d46fcb038dc0d5c67c344.jpeg",
+        placement: "Bridal suite trousseau alcove",
+        opt: "Ready! Re-tint rosewood + warm interior glow",
+        cultural: "Heirloom heritage suite storage."
+      },
+      {
+        name: "Mali-malai (Jasmine Garland)",
+        cat: "C. Telugu Bridal Jasmine",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (bokbok39)",
+        polys: "358,236 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/mali-malai-dd909c3f089a4e9785dd2c377ac3b340",
+        sfUid: "dd909c3f089a4e9785dd2c377ac3b340",
+        thumb: "https://media.sketchfab.com/models/dd909c3f089a4e9785dd2c377ac3b340/thumbnails/bcc212575ceb42af9006548bc5101c1f/825912c010964fb4b5e7fc8abb0cf4d3.jpeg",
+        placement: "Vanity mirror frame drape, bridal alcove & Scene 7 canopy",
+        opt: "CRITICAL: Bake clusters to ≤4.5k tris before web load!",
+        cultural: "Essential authentic Telugu/South Indian mallepuvvu jasmine garland."
+      },
+      {
+        name: "CC0 Star Jasmine + Brass Vase 02 + Throw Pillows 01",
+        cat: "C. Bouquets & Silk Accents",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven / Sketchfab)",
+        polys: "588k (Jasmine bake!) / 6.9k / 6.4k",
+        sourceUrl: "https://sketchfab.com/3d-models/cc0-star-jasmine-73579baad5224296b17ce522e43d6ebc",
+        sfUid: "73579baad5224296b17ce522e43d6ebc",
+        thumb: "https://media.sketchfab.com/models/73579baad5224296b17ce522e43d6ebc/thumbnails/1a82936acdbf420ba0cd91b6245a7c04/3fe5f345111e46719793067d4a9981c0.jpeg",
+        placement: "Jasmine sprays arranged inside Poly Haven Brass Vase 02 beside mirror",
+        opt: "Bake Star Jasmine to ≤3.5k billboard cluster; silk-skin throw pillows",
+        cultural: "Traditional jasmine floral styling."
+      },
+      {
+        name: "Crepe Satin & Velour Velvet PBR",
+        cat: "D. Bridal Silk PBR",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://polyhaven.com/a/crepe_satin",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/crepe_satin.png",
+        placement: "Bridal canopy drapes, vanity stool & velvet bolster mat",
+        opt: "1K KTX2 tinted Champagne Gold (#E6CFA3) & Maroon (#4A0E1C)",
+        cultural: "Rich luminous South Indian pattu silk sheen."
+      },
+      {
+        name: "Custom Bride Suite Shell (CBM-05) + Portrait Frame + Client Photo",
+        cat: "F/G. Shell + Client",
+        status: "CUSTOM + PENDING",
+        statusClass: "flag",
+        license: "Project / Client",
+        polys: "≤27,000 tris",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Ivory/Champagne bridal chamber plugging into Hall East portal + 3:4 Bride portrait frame awaiting client photo & lineage.",
+        placement: "X = +9m, Z = -18m (scroll 0.49–0.61)",
+        opt: "1K Cycles lightmap; vertex drape static on mobile",
+        cultural: "Maintains continuous camera sweep back to central axis."
+      }
+    ]
+  },
+  {
+    id: "scene-6",
+    title: "Scene 6 — Wedding Journey Corridor (Z = -26m → -46m)",
+    meta: "26m Six-Bay Colonnade • Brass Deepams • Marigold/Jasmine Canopy • Direct Vista to Mandap",
+    items: [
+      {
+        name: "Custom 6-Bay Modular Colonnade (CBM-06 — Instanced)",
+        cat: "A / F. Custom Env",
+        status: "CUSTOM MODELING",
+        statusClass: "warn",
+        license: "Project-Owned",
+        polys: "≤7,500 tris/bay × 6 (1 draw call)",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom Blender single architectural bay instanced 6 times (Z = -26m to -46m) opening cleanly onto the illuminated Mandap.",
+        placement: "Central axis leading from Grand Hall into Mandap Rotunda",
+        opt: "Single InstancedMesh + seamless shared trim sheet",
+        cultural: "Creates authentic cinematic processional tunnel toward Mandap."
+      },
+      {
+        name: "Shiva And Parvati Lintel, 18th C CE (Optional Portal Accent)",
+        cat: "B. Museum Stone Accent",
+        status: "VERIFY MUSEUM NOTE",
+        statusClass: "warn",
+        license: "CC BY / Museum (artsmia)",
+        polys: "76,656 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/shiva-and-pavarti-lintel-18th-c-ce-25a297d4d0954fbd820a8a3ae751dc36",
+        sfUid: "25a297d4d0954fbd820a8a3ae751dc36",
+        thumb: "https://media.sketchfab.com/models/25a297d4d0954fbd820a8a3ae751dc36/thumbnails/46dea29d501e4fb689fe015db6d2c799/dbed4286067046c4a09d27a6350d1fbe.jpeg",
+        placement: "Optional exit portal relief over Corridor → Mandap threshold",
+        opt: "Decimate ≤10k; confirm Mia open-access museum notice before download",
+        cultural: "Genuine 18th-century Indian carved architectural lintel."
+      },
+      {
+        name: "Lantern Chandelier 01 + Brass Vase 01",
+        cat: "C. Processional Lighting",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "5,971 / 21,440 polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/lantern_chandelier_01",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/lantern_chandelier_01.png",
+        placement: "Repeated bay lanterns + paired brass floor vases along plinths",
+        opt: "InstancedMesh along 6 bays; decimate Brass Vase 01 to ≤5k",
+        cultural: "Warm heritage brass corridor rhythm."
+      },
+      {
+        name: "Marsh Marigold Flowers Low-Poly + Floral Garlands",
+        cat: "C / E. Floral Tunnel",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (elenaferfor)",
+        polys: "3,006 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/marsh-marigold-flowers-low-poly-34299f4a63d44fca8427bbad0d66ed6f",
+        sfUid: "34299f4a63d44fca8427bbad0d66ed6f",
+        thumb: "https://media.sketchfab.com/models/34299f4a63d44fca8427bbad0d66ed6f/thumbnails/657499e2548948c598b14a97cd9ef380/e5f530126e3446178c66dee393d9168c.jpeg",
+        placement: "Instanced overhead golden-orange banthi flower strands",
+        opt: "Extremely low poly per cluster; batch via InstancedMesh",
+        cultural: "Classic Telugu wedding marigold & jasmine overhead streamers."
+      },
+      {
+        name: "Tiles074 & Travertine009 PBR",
+        cat: "D. Corridor Floor",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (ambientCG)",
+        polys: "PBR Texture Set",
+        sourceUrl: "https://ambientcg.com/view?id=Tiles074",
+        thumb: "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Tiles074.webp",
+        placement: "Corridor walkway + procedural muggu runner trim",
+        opt: "1K KTX2",
+        cultural: "Polished heritage stone walkway."
+      }
+    ]
+  },
+  {
+    id: "scene-7",
+    title: "Scene 7 — Grand Couple Reveal & Telugu Mandap (Z = -56m • High Priority)",
+    meta: "4-Pillar Telugu Kalyana Mandapam • Jasmine & Marigold Canopy • Couple Portraits • Live Countdown",
+    items: [
+      {
+        name: "Custom Hero 4-Pillar Telugu Kalyana Mandapam & Dais (CBM-07)",
+        cat: "A / F. Missing Hero Env",
+        status: "CRITICAL CUSTOM BUILD",
+        statusClass: "flag",
+        license: "Project-Owned",
+        polys: "≤48,000 tris desktop / ≤22k mobile",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "MISSING READY-MADE: Custom Blender 4-pillar Dravidian carved Mandap, raised Marble021 dais, floral truss canopy & twilight rotunda.",
+        placement: "Z = -56m centerpiece climax (scroll 0.72–0.85)",
+        opt: "2K Cycles GI bake; zero unconfirmed ritual props without client approval",
+        cultural: "Solves lack of realistic South Indian Telugu Mandap without substituting Rajasthani stage."
+      },
+      {
+        name: "puja mandap (Evaluated / Rejected as Hero)",
+        cat: "A. Rejected Low-Poly Ref",
+        status: "REJECTED (TOO BASIC)",
+        statusClass: "flag",
+        license: "CC BY 4.0 (saratsan2004)",
+        polys: "1,574 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/puja-mandap-3bf772c72b15463c8e40fc337fd614d1",
+        sfUid: "3bf772c72b15463c8e40fc337fd614d1",
+        thumb: "https://media.sketchfab.com/models/3bf772c72b15463c8e40fc337fd614d1/thumbnails/b3968d041d254e4291f58ca52481c316/7cf2903a70d64dec8aacb559ada7718f.jpeg",
+        placement: "Logged for transparency — NOT used as hero mandap",
+        opt: "1,574 faces insufficient for realistic royal destination wedding",
+        cultural: "Replaced by Custom Hero CBM-07 Mandap + Temple Pillars."
+      },
+      {
+        name: "Carved Wooden Plate & Brass Goblets (Ceremonial Tray Set)",
+        cat: "C. Dais Accents",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "2,112 / 9,600 polys | GLTF",
+        sourceUrl: "https://polyhaven.com/a/carved_wooden_plate",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/carved_wooden_plate.png",
+        placement: "Mandap side pedestal table (paired with Kerala Nilavilakku, Lotus Urli & Banana Trees)",
+        opt: "Low poly ready",
+        cultural: "Neutral traditional ceremonial vessels; ritual items await client confirmation."
+      },
+      {
+        name: "Marble021 & Venice Sunset HDRI",
+        cat: "D. Dais & Climax Sky",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (ambientCG / Poly Haven)",
+        polys: "PBR + 1K HDR",
+        sourceUrl: "https://ambientcg.com/view?id=Marble021",
+        thumb: "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Marble021.webp",
+        placement: "Stepped wedding dais stone & golden sunset rim lighting",
+        opt: "Shared with Scene 3 floor pool",
+        cultural: "Crisp ivory marble contrast against maroon silk & marigold blooms."
+      },
+      {
+        name: "Client Couple Portraits, Wedding Message & Muhurtham Date/Timezone",
+        cat: "G. Client Pending",
+        status: "CLIENT PENDING",
+        statusClass: "flag",
+        license: "Client Owned",
+        polys: "Media + Countdown Config",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Awaiting couple portraits for dual Mandap reveal frames + exact wedding Muhurtham timestamp/timezone for live countdown.",
+        placement: "Hero dual pedestals on dais + Scene 7 HUD",
+        opt: "Phase D high-res progressive load",
+        cultural: "Countdown strictly driven by verified client date & local timezone."
+      }
+    ]
+  },
+  {
+    id: "scene-8",
+    title: "Scene 8 — Guest Interaction & Terrace Pavilion (Z = -66m)",
+    meta: "Couple Memories Gallery • Guest Wishes • Get Directions • Thank You & Replay (NO RSVP)",
+    items: [
+      {
+        name: "Custom Heritage Terrace Overlook & Gallery Wall (CBM-08)",
+        cat: "A / F. Custom Terrace",
+        status: "CUSTOM MODELING",
+        statusClass: "warn",
+        license: "Project-Owned",
+        polys: "≤18,000 tris desktop / ≤8.5k mobile",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Custom sandstone terrace overlook looking back toward glowing Mandap + curved 3D Couple Memories gallery wall. ZERO RSVP forms.",
+        placement: "Z = -66m destination finale (scroll 0.85–1.00)",
+        opt: "Reuses Scene 2 sandstone & Scene 4 rosewood PBR slots (0 extra texture VRAM)",
+        cultural: "Preserves unified Indian palace language rather than wooden cottage veranda."
+      },
+      {
+        name: "Open Pavilion & Wooden Veranda (Evaluated Alternatives)",
+        cat: "A. Evaluated Ref",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (rhcreations / el-i-drel)",
+        polys: "5,830 / 44,685 faces",
+        sourceUrl: "https://sketchfab.com/3d-models/open-pavilion-9759364ad33e49e79ec616caba9958e7",
+        sfUid: "9759364ad33e49e79ec616caba9958e7",
+        thumb: "https://media.sketchfab.com/models/9759364ad33e49e79ec616caba9958e7/thumbnails/a287c57a120e4a78ac35329c78703b7c/ed5bf257f9354d46b17f01f93411fd4d.jpeg",
+        placement: "Evaluated fallback option; Wooden Veranda/Gazebo lean European rustic",
+        opt: "Use Open Pavilion silhouette only if sandstone-retextured",
+        cultural: "Recommend Custom Sandstone Terrace CBM-08 over wooden cottage style."
+      },
+      {
+        name: "Fountain | Low Poly Stone Fountain",
+        cat: "C. Terrace Garden",
+        status: "VERIFIED CC BY 4.0",
+        statusClass: "ok",
+        license: "CC BY 4.0 (modelwala)",
+        polys: "484,608 faces | GLB/GLTF",
+        sourceUrl: "https://sketchfab.com/3d-models/fountain-low-poly-stone-fountain-93aff8db39e84a788723ce5d891120c1",
+        sfUid: "93aff8db39e84a788723ce5d891120c1",
+        thumb: "https://media.sketchfab.com/models/93aff8db39e84a788723ce5d891120c1/thumbnails/ee105e68bd024b398b34c6e930938f9a/2a60c7b4deb0403698e88312f4d13c67.jpeg",
+        placement: "Terrace courtyard water centerpiece",
+        opt: "CRITICAL: Decimate 484k down to ≤14k desktop / ≤6k mobile!",
+        cultural: "Luxury destination palace garden ambiance."
+      },
+      {
+        name: "Antique Ceramic Vase 01 + Brass Vase 04 + Rosewood Veneer 1",
+        cat: "C / D. Terrace Accents",
+        status: "VERIFIED CC0",
+        statusClass: "ok",
+        license: "CC0 1.0 (Poly Haven)",
+        polys: "9,408 / 2,760 polys + PBR",
+        sourceUrl: "https://polyhaven.com/a/antique_ceramic_vase_01",
+        thumb: "https://cdn.polyhaven.com/asset_img/thumbs/antique_ceramic_vase_01.png",
+        placement: "Terrace balustrade corners & seating vignettes",
+        opt: "Ready! Shared Rosewood PBR",
+        cultural: "Polished heritage decor."
+      },
+      {
+        name: "Client Memories Gallery, Venue Coordinates & Song Track",
+        cat: "G. Client Pending",
+        status: "CLIENT PENDING",
+        statusClass: "flag",
+        license: "Client Owned",
+        polys: "Photos / Video / Audio / GPS",
+        sourceUrl: "",
+        thumb: "",
+        fallbackText: "Awaiting pre-wedding & engagement photos/videos, actual venue address/lat-lng for Get Directions, and background song track. Strictly NO RSVP.",
+        placement: "3D curved gallery frames + Scene 8 Interactive UI overlay",
+        opt: "Lazy load Phase D + audio user-gesture unlock",
+        cultural: "Includes Replay Experience button and Thank You screen."
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "stage2b_asset_decisions_v1";
+let decisions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function cardId(sceneId, idx) { return `${sceneId}__${idx}`; }
+
+function setDecision(id, state) {
+  if (decisions[id] === state) {
+    delete decisions[id];
+  } else {
+    decisions[id] = state;
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(decisions));
+  renderAll();
+}
+
+function resetDecisions() {
+  decisions = {};
+  localStorage.removeItem(STORAGE_KEY);
+  renderAll();
+}
+
+function openInspector(uid, title) {
+  const modal = document.getElementById("viewerModal");
+  const frame = document.getElementById("viewerFrame");
+  document.getElementById("viewerTitle").textContent = "Inspect 3D — " + title;
+  // Clear prior iframe before setting new src to enforce strict single active WebGL instance
+  frame.src = "";
+  frame.src = `https://sketchfab.com/models/${encodeURIComponent(uid)}/embed?autostart=1&ui_theme=dark`;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeInspector() {
+  const modal = document.getElementById("viewerModal");
+  const frame = document.getElementById("viewerFrame");
+  frame.src = "about:blank";
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInspector(); });
+
+function renderAll() {
+  const nav = document.getElementById("sceneNav");
+  const container = document.getElementById("scenesContainer");
+  nav.innerHTML = "";
+  container.innerHTML = "";
+
+  let total = 0, approved = 0, repRej = 0;
+
+  SCENES.forEach((scene) => {
+    const a = document.createElement("a");
+    a.href = `#${scene.id}`;
+    a.textContent = scene.title.split(" — ")[0];
+    nav.appendChild(a);
+
+    const sec = document.createElement("section");
+    sec.className = "scene-section";
+    sec.id = scene.id;
+    sec.innerHTML = `
+      <div class="scene-header">
+        <h2>${scene.title}</h2>
+        <span class="scene-meta">${scene.meta}</span>
+      </div>
+      <div class="cards-grid"></div>
+    `;
+    const grid = sec.querySelector(".cards-grid");
+
+    scene.items.forEach((item, idx) => {
+      total++;
+      const id = cardId(scene.id, idx);
+      const dec = decisions[id] || "Unapproved";
+      if (dec === "Approved") approved++;
+      if (dec === "Replace" || dec === "Reject") repRej++;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.setAttribute("data-decision", dec);
+
+      const safeFallback = (item.fallbackText || item.name).replace(/"/g, "&quot;");
+      const thumbHtml = item.thumb
+        ? `<img src="${item.thumb}" alt="${item.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+           <div class="fallback-box" style="display:none;">Preview unavailable offline.<br><strong>${item.name}</strong><br>${item.sourceUrl ? "Open Source Link below." : ""}</div>`
+        : `<div class="fallback-box">${safeFallback}</div>`;
+
+      card.innerHTML = `
+        <div class="thumb-box">
+          ${thumbHtml}
+          <div class="badge-row">
+            <span class="badge">${item.cat}</span>
+            <span class="badge ${item.statusClass}">${item.status}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${item.name}</h3>
+          <div class="meta-line"><strong>License:</strong> ${item.license}</div>
+          <div class="meta-line"><strong>Geometry / Type:</strong> ${item.polys}</div>
+          <div class="meta-line"><strong>Placement:</strong> ${item.placement}</div>
+          <div class="meta-line"><strong>Optimization:</strong> ${item.opt}</div>
+          <div class="meta-line"><strong>Cultural / Visual Check:</strong> ${item.cultural}</div>
+          <div class="meta-line"><strong>Review State:</strong> ${dec.toUpperCase()}</div>
+        </div>
+        <div class="card-actions">
+          ${item.sourceUrl ? `<a class="btn" href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer">Source Page ↗</a>` : ""}
+          ${item.sfUid ? `<button class="btn inspect" onclick="openInspector('${item.sfUid}', '${item.name.replace(/'/g, "\\'")}')">Inspect 3D ↻</button>` : ""}
+          <button class="btn ${dec === 'Approved' ? 'active-approve' : ''}" onclick="setDecision('${id}', 'Approved')">Approve</button>
+          <button class="btn ${dec === 'Replace' ? 'active-replace' : ''}" onclick="setDecision('${id}', 'Replace')">Replace</button>
+          <button class="btn ${dec === 'Reject' ? 'active-reject' : ''}" onclick="setDecision('${id}', 'Reject')">Reject</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.appendChild(sec);
+  });
+
+  document.getElementById("statTotal").textContent = `Cards: ${total}`;
+  document.getElementById("statUnapproved").textContent = `Unapproved: ${total - approved - repRej}`;
+  document.getElementById("statApproved").textContent = `Approved: ${approved}`;
+  document.getElementById("statReplace").textContent = `Replace/Reject: ${repRej}`;
+}
+
+renderAll();
+</script>
+</body>
+</html>

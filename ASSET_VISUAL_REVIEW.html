@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 2A Complete 8-Scene Asset Review — Telugu Royal Destination Wedding</title>
+  <style>
+    :root {
+      --bg: #140d0a;
+      --surface: #1e1410;
+      --card: #261a14;
+      --maroon: #4a0e1c;
+      --gold: #c59b43;
+      --champagne: #e6cfa3;
+      --ivory: #f5efe6;
+      --muted: #c2ad99;
+      --border: rgba(197, 155, 67, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2a1b14 0%, var(--bg) 62%);
+      color: var(--ivory);
+      line-height: 1.48;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(20, 13, 10, 0.97);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      padding: 0.85rem 1.6rem;
+    }
+    .header-top {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 1.12rem;
+      color: var(--champagne);
+    }
+    .subtitle { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.82rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .filter-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(38, 26, 20, 0.92);
+      color: var(--ivory);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 999px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold);
+      background: var(--maroon);
+      color: var(--champagne);
+    }
+    nav.scene-nav {
+      max-width: 1480px;
+      margin: 0.6rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    nav.scene-nav a {
+      color: var(--champagne);
+      text-decoration: none;
+      font-size: 0.78rem;
+      padding: 0.24rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(74, 14, 28, 0.28);
+    }
+    nav.scene-nav a:hover { border-color: var(--gold); background: var(--maroon); }
+    main { max-width: 1480px; margin: 0 auto; padding: 1.3rem 1.6rem 4rem; }
+    .banner {
+      background: linear-gradient(135deg, rgba(74, 14, 28, 0.48), rgba(30, 20, 16, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.87rem;
+    }
+    .banner strong { color: var(--champagne); }
+    section.scene-block { margin-bottom: 2.6rem; scroll-margin-top: 138px; }
+    .scene-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .scene-header h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      font-size: 1.24rem;
+    }
+    .scene-header span { color: var(--muted); font-size: 0.82rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .card.warn-border { border-color: rgba(217, 138, 54, 0.85); }
+    .card.reject-border { border-color: rgba(217, 74, 76, 0.9); }
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #110b08;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .sf-overlay-actions {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      display: flex;
+      gap: 0.35rem;
+      z-index: 5;
+    }
+    .sf-3d-btn {
+      cursor: pointer;
+      background: rgba(20, 13, 10, 0.9);
+      color: var(--champagne);
+      border: 1px solid var(--gold);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.24rem 0.55rem;
+    }
+    .sf-3d-btn:hover { background: var(--maroon); }
+    .sf-fallback-msg { padding: 1rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
+    .custom-preview, .client-preview, .proc-preview {
+      padding: 0.9rem;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      background: radial-gradient(circle, rgba(197, 155, 67, 0.14), rgba(17, 11, 8, 0.96));
+    }
+    .proc-preview { background: radial-gradient(circle, rgba(74, 14, 28, 0.35), rgba(17, 11, 8, 0.97)); }
+    .swatch-strip { display: flex; gap: 0.38rem; justify-content: center; flex-wrap: wrap; }
+    .swatch-strip img {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 0.9rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.15rem 0.48rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .grp-A { background: rgba(46, 125, 79, 0.32); color: #9ee6ba; border: 1px solid rgba(72, 168, 110, 0.8); }
+    .grp-B { background: rgba(164, 122, 42, 0.28); color: #f6d591; border: 1px solid rgba(197, 155, 67, 0.75); }
+    .grp-C { background: rgba(108, 72, 148, 0.3); color: #dec4ff; border: 1px solid rgba(154, 114, 201, 0.8); }
+    .grp-D { background: rgba(58, 99, 128, 0.32); color: #a7d5f7; border: 1px solid rgba(86, 148, 191, 0.8); }
+    .grp-E { background: rgba(74, 14, 28, 0.65); color: var(--champagne); border: 1px solid var(--gold); }
+    .grp-F { background: rgba(158, 42, 43, 0.4); color: #ffb3b3; border: 1px solid rgba(217, 74, 76, 0.9); }
+    .badge-ver { background: rgba(46, 125, 79, 0.2); color: #b7f0cb; border: 1px solid rgba(72, 168, 110, 0.5); }
+    .card h3 { margin: 0; font-size: 1rem; color: var(--ivory); font-weight: 600; }
+    .meta {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.22rem;
+    }
+    .meta li strong { color: var(--champagne); font-weight: 600; }
+    .note-box {
+      font-size: 0.78rem;
+      padding: 0.48rem 0.62rem;
+      border-radius: 8px;
+      background: rgba(17, 11, 8, 0.74);
+      border-left: 3px solid var(--gold);
+      color: var(--ivory);
+    }
+    .note-box.warn { border-left-color: #d98a36; background: rgba(184, 115, 42, 0.13); }
+    .note-box.danger { border-left-color: #d94a4c; background: rgba(158, 42, 43, 0.18); }
+    .note-box.ok { border-left-color: #48a86e; background: rgba(46, 125, 79, 0.14); }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(197, 155, 67, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+    }
+    .source-link { color: var(--gold); text-decoration: none; font-weight: 600; }
+    .source-link:hover { text-decoration: underline; }
+    .review-controls {
+      display: inline-flex;
+      gap: 0.45rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.73rem;
+    }
+    .review-controls label { display: inline-flex; align-items: center; gap: 0.18rem; cursor: default; }
+    .review-controls input { accent-color: var(--gold); }
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 0.95rem;
+    }
+    .material-card .preview-box { aspect-ratio: 1 / 1; }
+    table.broken-log {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    table.broken-log th, table.broken-log td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid rgba(197, 155, 67, 0.16);
+      text-align: left;
+    }
+    table.broken-log th { color: var(--champagne); background: rgba(74, 14, 28, 0.35); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Stage 2A Complete 8-Scene Asset Review · Telugu Royal Destination Wedding</h1>
+        <p class="subtitle">Live-API Verified Previews (HTTP 200), Exact Source Links, Commercial Licenses &amp; Cultural Audit — Nothing Downloaded or Auto-Approved</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter by asset category">
+        <button class="filter-btn active" data-filter="all">All (8 Scenes)</button>
+        <button class="filter-btn" data-filter="A">A · 3D Models</button>
+        <button class="filter-btn" data-filter="B">B · Textures/HDRI</button>
+        <button class="filter-btn" data-filter="C">C · Procedural 3D</button>
+        <button class="filter-btn" data-filter="D">D · Custom Blender</button>
+        <button class="filter-btn" data-filter="E">E · Client Pending</button>
+        <button class="filter-btn" data-filter="F">F · Broken/Rejected</button>
+      </div>
+    </div>
+    <nav class="scene-nav">
+      <a href="#scene1">1. Royal Invitation</a>
+      <a href="#scene2">2. Palace Entrance</a>
+      <a href="#scene3">3. Wedding Hall</a>
+      <a href="#scene4">4. Groom Room</a>
+      <a href="#scene5">5. Bride Room</a>
+      <a href="#scene6">6. Journey Corridor</a>
+      <a href="#scene7">7. Mandap &amp; Couple Reveal</a>
+      <a href="#scene8">8. Guest Interaction</a>
+      <a href="#materials">PBR Materials &amp; HDRIs</a>
+      <a href="#quarantine">Broken / Rejected Audit</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="banner">
+      <strong>Audit Verification Guarantee:</strong> Every external Poly Haven (`Chandelier_01`, `ArmChair_01`, `Sofa_01`, `ClassicConsole_01`, etc.), ambientCG (`2048-WEBP`), and Sketchfab (`media.sketchfab.com`) thumbnail below was live-verified (`HTTP 200`, `isDownloadable: true`, commercial `CC0` / `CC BY 4.0`). Clicking <strong>Inspect 3D ↻</strong> loads only <strong>one Sketchfab WebGL viewer at a time</strong>. All <code>Approve / Reject / Replace</code> controls are initially unchecked for your manual decision.
+    </div>
+
+    <!-- SCENE 1: ROYAL INVITATION -->
+    <section id="scene1" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 1 · Royal Invitation</h2>
+        <span>Scroll 0.00–0.10 · Background Void, Telugu Royal Crest Frame, Typography, Particles &amp; Lighting</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · Extruded Telugu Royal Crest Frame</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Beveled Antique Gold 3D monogram emblem (&lt;5k tris) textured with verified CC0 gold PBRs:</span>
+              <div class="swatch-strip">
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal034.webp" alt="Metal034 Smooth Gold" />
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal007.webp" alt="Metal007 Antique Brass" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Spec</span></div>
+            <h3>3D Royal Monogram / Decorative Crest Frame</h3>
+            <ul class="meta">
+              <li><strong>License:</strong> Project-Owned (uses CC0 <code>Metal034</code> / <code>Metal007</code>)</li>
+              <li><strong>Polycount &amp; Format:</strong> &lt;5,000 tris · <code>.glb</code></li>
+              <li><strong>Placement:</strong> Scene 1 Center (0, 2.2, +54.0m), 1.4m × 1.4m</li>
+              <li><strong>Optimization:</strong> Single mesh, 1K KTX2 ORM map</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s1_crest" disabled /> Approve</label><label><input type="radio" name="s1_crest" disabled /> Reject</label><label><input type="radio" name="s1_crest" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="C">
+          <div class="preview-box">
+            <div class="proc-preview">
+              <strong style="color:var(--champagne);">Procedural Three.js · Dark Twilight Void, Dust Motes &amp; Rim Lighting</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Dark Brown (#1E1410) depth haze + Champagne Gold (#E6CFA3) Points shader + 2800K rim lights + engraved HTML/CSS serif typography</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-C">C · Procedural Three.js + UI</span><span class="badge badge-ver">No Download Needed</span></div>
+            <h3>Background Environment, Golden Particles, Lighting &amp; Typography</h3>
+            <ul class="meta">
+              <li><strong>Tech:</strong> GLSL <code>Points</code> (600 desktop / 240 mobile), disabled on <code>prefers-reduced-motion</code></li>
+              <li><strong>Placement:</strong> Scene 1 Volume (Z=+45..+70m) + HUD overlay</li>
+              <li><strong>Optimization:</strong> 2 draw calls total; instant Phase A boot</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Procedural Three.js</span>
+              <div class="review-controls"><label><input type="radio" name="s1_proc" disabled /> Approve</label><label><input type="radio" name="s1_proc" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="E">
+          <div class="preview-box">
+            <div class="client-preview">
+              <span class="badge grp-E">E · Client Pending</span>
+              <strong>[FAMILY_SURNAME_PLACEHOLDER]</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">[INVITATION_SUBTITLE_PLACEHOLDER] &amp; [CLIENT_MUSIC_TRACK_URL]</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-E">E · Client Asset Pending</span></div>
+            <h3>Host Family Surname, Invitation Copy &amp; Client Music Track</h3>
+            <ul class="meta">
+              <li><strong>Placement:</strong> Scene 1 Typography &amp; Global Audio Controller</li>
+              <li><strong>Status:</strong> Awaiting client delivery (never fabricated)</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 2: ROYAL PALACE ENTRANCE -->
+    <section id="scene2" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 2 · Royal Palace Entrance</h2>
+        <span>Scroll 0.10–0.24 · Complete Palace Exterior, Main Gate, Wooden Doors, Steps, Pillars, Toranam, Deepams</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · South Indian Palace Exterior, Gate, Steps &amp; Mango-Leaf Toranam</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Modular Dravidian/Chettinad facade bays (×6), carved stone/teak portico pillars, entrance steps, courtyard pathways &amp; <em>mamidi aaku</em> mango-leaf toranam:</span>
+              <div class="swatch-strip">
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak Veneer" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/granite_tile.png" alt="Granite Tile" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/large_sandstone_blocks.png" alt="Large Sandstone Blocks" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/velour_velvet.png" alt="Velour Velvet" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Environment</span></div>
+            <h3>South Indian Heritage Palace Facade, Gate, Steps &amp; Toranam</h3>
+            <ul class="meta">
+              <li><strong>License:</strong> Project-Owned (Built on CC0 Poly Haven/ambientCG PBRs)</li>
+              <li><strong>Polycount &amp; Format:</strong> ≤120k tris visible (6× instanced bays) · <code>.glb</code></li>
+              <li><strong>Placement:</strong> Z=+27.5m (42m×16m facade), Carpet (2.6×28m), Toranam lintel (0,4.7,27.4)</li>
+              <li><strong>Optimization:</strong> Cycles baked uplights + KTX2 + planar reflecting pool shader</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s2_kit" disabled /> Approve</label><label><input type="radio" name="s2_kit" disabled /> Reject</label><label><input type="radio" name="s2_kit" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="08bf16615d7945ac9f457ac6b359f584" data-title="Kerala Lamp LowPoly Nilavilakku" data-thumb="https://media.sketchfab.com/models/08bf16615d7945ac9f457ac6b359f584/thumbnails/b4bc4fd7fc4448cbbd53f84377b8337c/39244aec7c014a6593dbd6f31e39ace0.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Kerala Lamp LowPoly Nilavilakku</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>connect2vineeth</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>1,950 faces</strong> · GLTF/FBX → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Entrance Steps (±2.4m, 0, +28.4m), Scene 5 &amp; Scene 7</li>
+              <li><strong>Optimization:</strong> Ready as-is; InstancedMesh + emissive flame</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/kerala-lamp-lowpoly-nilavilakku-08bf16615d7945ac9f457ac6b359f584" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_lamp" disabled /> Approve</label><label><input type="radio" name="s2_lamp" disabled /> Reject</label><label><input type="radio" name="s2_lamp" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="7ff5a34eb08b496298cbe2fbf75e6aa4" data-title="Lotus Golden Urli" data-thumb="https://media.sketchfab.com/models/7ff5a34eb08b496298cbe2fbf75e6aa4/thumbnails/7827a61ea33b4f30af0e41b0c3a1ae3a/5aa145d5ee604bba8165c3a5fb5d5cc5.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Lotus Golden Urli</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>Ankush4135</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>37,692 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Portal Threshold (±2.1m, 0, +27.8m) &amp; Scene 5 Bride Room</li>
+              <li><strong>Optimization:</strong> Decimate in Blender to ≤12k tris + 1K KTX2</li>
+            </ul>
+            <div class="note-box ok"><strong>Telugu Fit:</strong> Genuine ceremonial lotus brass <em>urli</em> (replaces rejected rustic cooking pot <code>brass_pot_02</code>).</div>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/lotus-golden-urli-7ff5a34eb08b496298cbe2fbf75e6aa4" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_urli" disabled /> Approve</label><label><input type="radio" name="s2_urli" disabled /> Reject</label><label><input type="radio" name="s2_urli" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box sf-card" data-uid="0bb65a68c0c24a968d242a56d7f9ac39" data-title="Ornate Wooden Door" data-thumb="https://media.sketchfab.com/models/0bb65a68c0c24a968d242a56d7f9ac39/thumbnails/4b4e26dd67ac42738982a841f3d5cd3a/6c7ccc9dfc714107a4ce37707e246a1b.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Ornate Wooden Door (Royal Portal Option)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>pvdadhich11</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>19,702 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Scene 2→3 Entrance Aperture (Z=+27.2m, 3.4×4.8m)</li>
+              <li><strong>Optimization:</strong> Split into left/right hinged leaves (0°→78°); stain dark teak</li>
+            </ul>
+            <div class="note-box warn"><strong>Cultural Check:</strong> Ornate heritage Indian door; inspect 3D carving style vs. custom Blender Chettinad/Telugu teak doors.</div>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/ornate-wooden-door-0bb65a68c0c24a968d242a56d7f9ac39" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_door" disabled /> Approve</label><label><input type="radio" name="s2_door" disabled /> Reject</label><label><input type="radio" name="s2_door" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="7186ebfc24fc42c599f81713cd28d55e" data-title="Banana Tree" data-thumb="https://media.sketchfab.com/models/7186ebfc24fc42c599f81713cd28d55e/thumbnails/451e2226688f49f7b39a4521c29e574e/467cd1ae5b0b487aaf7a70ec6aa9becd.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Banana Tree (Ceremonial Plantain)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>DJMiddi</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>3,332 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Portico Entrance Flanking (±5.5m, 0, +28..32m)</li>
+              <li><strong>Optimization:</strong> Web-ready; instanced ×4 + 512px KTX2</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/banana-tree-7186ebfc24fc42c599f81713cd28d55e" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_banana" disabled /> Approve</label><label><input type="radio" name="s2_banana" disabled /> Reject</label><label><input type="radio" name="s2_banana" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="9a9951fc125541c1a9d331a3c59c4d3b" data-title="kolam model 1" data-thumb="https://media.sketchfab.com/models/9a9951fc125541c1a9d331a3c59c4d3b/thumbnails/ab34128a167445e1a5d8d3aad9611586/706268a4642645cdb5a2a1696e43fa86.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Kolam Model 1 (South Indian Muggu Pattern)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>neechalkaran</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>26,856 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Courtyard Threshold Floor (Z=+29.5m)</li>
+              <li><strong>Optimization:</strong> Bake to 1-quad alpha decal for mobile performance</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/kolam-model-1-9a9951fc125541c1a9d331a3c59c4d3b" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_kolam" disabled /> Approve</label><label><input type="radio" name="s2_kolam" disabled /> Reject</label><label><input type="radio" name="s2_kolam" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box sf-card" data-uid="93aff8db39e84a788723ce5d891120c1" data-title="Fountain | Low Poly Stone Fountain" data-thumb="https://media.sketchfab.com/models/93aff8db39e84a788723ce5d891120c1/thumbnails/ee105e68bd024b398b34c6e930938f9a/13593f26037a4deda7133631ed04547a.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Fountain | Low Poly Stone Fountain</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>modelwala</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>484,608 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Courtyard Flanking Pools (±8.5m, 0, +40m)</li>
+              <li><strong>Optimization:</strong> <strong>MANDATORY</strong> Blender decimation ≤25k tris + lotus plinth mod</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/fountain-low-poly-stone-fountain-93aff8db39e84a788723ce5d891120c1" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s2_fount" disabled /> Approve</label><label><input type="radio" name="s2_fount" disabled /> Reject</label><label><input type="radio" name="s2_fount" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 3: WEDDING HALL -->
+    <section id="scene3" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 3 · Wedding Hall</h2>
+        <span>Scroll 0.24–0.38 · Hall Architecture, Floor/Ceiling/Pillars, Chandeliers, Bells, Florals, Seating</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · Durbar Hall Shell, Floor &amp; Coffered Ceiling</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">18m × 24m × 11m hall with inlaid marble floor, carved teak ceiling beams &amp; Kanchipuram maroon drapery:</span>
+              <div class="swatch-strip">
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Marble012.webp" alt="Marble012" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak Veneer" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/velour_velvet.png" alt="Velour Velvet" />
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal034.webp" alt="Metal034" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Environment</span></div>
+            <h3>South Indian Royal Wedding Hall Shell &amp; Baked Lightmaps</h3>
+            <ul class="meta">
+              <li><strong>License:</strong> Project-Owned (Built on CC0 PBRs)</li>
+              <li><strong>Placement:</strong> Z=+5..+27m (Schedule &amp; Venue UI beats at u=0.28–0.38)</li>
+              <li><strong>Optimization:</strong> Cycles GI lightmaps + 0 real-time shadows on mobile</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s3_shell" disabled /> Approve</label><label><input type="radio" name="s3_shell" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="3603511f971e4379aa5ef9ec5b3b1052" data-title="Hindu Temple Pillar (rushatgames)" data-thumb="https://media.sketchfab.com/models/3603511f971e4379aa5ef9ec5b3b1052/thumbnails/75ea2e8ef3284f289f3acf1ec8ff6f3e/07cf52e538cf444294edf32edb57a196.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Hindu Temple Pillar (Carved Heritage Column)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>rushatgames</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>162,904 faces</strong> · GLTF (3.0 MB)</li>
+              <li><strong>Placement:</strong> Hall Aisle Columns (×12 Instanced) &amp; Scene 6 Corridor</li>
+              <li><strong>Optimization:</strong> <strong>MANDATORY</strong> Blender decimation ≤18k tris + InstancedMesh</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/hindu-temple-pillar-3603511f971e4379aa5ef9ec5b3b1052" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_pil1" disabled /> Approve</label><label><input type="radio" name="s3_pil1" disabled /> Reject</label><label><input type="radio" name="s3_pil1" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="7f310d66a1ab485fa932d7f62e4e8b79" data-title="Puja Ghanti – Traditional Indian Ritual Bell" data-thumb="https://media.sketchfab.com/models/7f310d66a1ab485fa932d7f62e4e8b79/thumbnails/d88c1ba7aa964bd282d21ed0131a97a2/948b7f1e443b44f9858d3e81d629c82a.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Puja Ghanti – Traditional Indian Ritual Bell</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>akshay-chavan</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>68,716 faces</strong> · GLTF (1.1 MB)</li>
+              <li><strong>Placement:</strong> Hall Arches &amp; Scene 7 Mandap Hanging Bells</li>
+              <li><strong>Optimization:</strong> Decimate ≤8k tris + InstancedMesh</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/puja-ghanti-traditional-indian-ritual-bell-7f310d66a1ab485fa932d7f62e4e8b79" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_bell" disabled /> Approve</label><label><input type="radio" name="s3_bell" disabled /> Reject</label><label><input type="radio" name="s3_bell" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/Chandelier_01.png" alt="Chandelier 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Chandelier 01 (Poly Haven)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Kirill Sannikov · <strong>CC0 1.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>26,860 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Hall Central Axis (0, 8.4, 8/14/20m)</li>
+              <li><strong>Optimization:</strong> Instanced ×3; optional 12k mobile LOD</li>
+            </ul>
+            <div class="note-box warn"><strong>Cultural Note:</strong> European heritage chandelier; suitable for royal Durbar Hall only when harmonized with South Indian carved pillars &amp; brass bells.</div>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/Chandelier_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_chan" disabled /> Approve</label><label><input type="radio" name="s3_chan" disabled /> Reject</label><label><input type="radio" name="s3_chan" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/brass_vase_03.png" alt="Brass Vase 03" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Brass Vase 03 (Ceremonial Pedestal Urn)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Rico Cilliers · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>2,616 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Hall Aisle Pedestals (±4.2m, ×6) &amp; Stage Corners (×4)</li>
+              <li><strong>Optimization:</strong> InstancedMesh + 1K KTX2</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/brass_vase_03" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_vase" disabled /> Approve</label><label><input type="radio" name="s3_vase" disabled /> Reject</label><label><input type="radio" name="s3_vase" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="f5208903fc5b4919941bfaed0157561d" data-title="FREE Red Rose Bouquet 3D Model" data-thumb="https://media.sketchfab.com/models/f5208903fc5b4919941bfaed0157561d/thumbnails/4df232f7ef0848d5bc72f5cc11b5f86d/4b1477e094e5435885f59786552435a6.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>FREE Red Rose Bouquet 3D Model</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>Halabalo067</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>17,006 faces</strong> · GLTF → <code>.glb</code></li>
+              <li><strong>Placement:</strong> Inside Brass Vase 03 Pedestals (Scenes 3 &amp; 7)</li>
+              <li><strong>Optimization:</strong> Decimate to ≤4k tris/urn + tint Deep Maroon (#4A0E1C)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/free-red-rose-bouquet-3d-model-f5208903fc5b4919941bfaed0157561d" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_rose" disabled /> Approve</label><label><input type="radio" name="s3_rose" disabled /> Reject</label><label><input type="radio" name="s3_rose" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/Sofa_01.png" alt="Sofa 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Sofa 01 (Hall Lounge Seating)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Kirill Sannikov · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>4,101 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Hall Outer Arcade Bays (±6.8m, ×4)</li>
+              <li><strong>Optimization:</strong> Re-skin upholstery in Deep Maroon (#4A0E1C) silk-velvet</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/Sofa_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s3_sofa" disabled /> Approve</label><label><input type="radio" name="s3_sofa" disabled /> Reject</label><label><input type="radio" name="s3_sofa" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 4: GROOM ROOM -->
+    <section id="scene4" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 4 · Groom Room</h2>
+        <span>Scroll 0.38–0.50 · Complete Suite, Traditional Furniture, Dressing Mirror, Decor &amp; Groom Photo Frame</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · South Indian Groom Suite Shell</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">7m × 8m × 4.2m room with rosewood/teak paneling, 2.6×3.8m doorway portal &amp; lattice window:</span>
+              <div class="swatch-strip">
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/rosewood_veneer_02.png" alt="Rosewood Veneer 02" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak Veneer" />
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Wood051.webp" alt="Wood051" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Room</span></div>
+            <h3>Groom Suite Architectural Shell &amp; Baked 2800K Lighting</h3>
+            <ul class="meta">
+              <li><strong>License:</strong> Project-Owned (Built on CC0 PBRs)</li>
+              <li><strong>Placement:</strong> Center (-13.5, 0, +2.5m); zone-culled outside u ∈ [0.32, 0.56]</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s4_shell" disabled /> Approve</label><label><input type="radio" name="s4_shell" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/ClassicConsole_01.png" alt="Classic Console 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Classic Console 01 (Dressing Console)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Kirill Sannikov · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>7,566 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Groom Dressing Wall (-15.5, 0, +3.5m)</li>
+              <li><strong>Optimization:</strong> Stain rich rosewood/teak (replaces rustic WoodenTable_02)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/ClassicConsole_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s4_cons" disabled /> Approve</label><label><input type="radio" name="s4_cons" disabled /> Reject</label><label><input type="radio" name="s4_cons" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/ArmChair_01.png" alt="Arm Chair 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Arm Chair 01 + Ottoman 01</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Kirill Sannikov · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>5,626 polys</strong> (+ <code>Ottoman_01</code> 4,240 polys)</li>
+              <li><strong>Placement:</strong> Groom Lounge (-11.8, 0, +3.8m)</li>
+              <li><strong>Optimization:</strong> Re-tint velvet to Deep Maroon (#4A0E1C) + gold trim</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/ArmChair_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s4_chair" disabled /> Approve</label><label><input type="radio" name="s4_chair" disabled /> Reject</label><label><input type="radio" name="s4_chair" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/carved_wooden_elephant.png" alt="Carved Wooden Elephant" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Carved Wooden Elephant (Heritage Decor)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Greg Zaal · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>2,752 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> On Groom Console Table (-15.5, 0.85, +3.5m)</li>
+              <li><strong>Optimization:</strong> Ready as-is; 512px KTX2</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/carved_wooden_elephant" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s4_ele" disabled /> Approve</label><label><input type="radio" name="s4_ele" disabled /> Reject</label><label><input type="radio" name="s4_ele" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/fancy_picture_frame_02.png" alt="Fancy Picture Frame 02" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Fancy Picture Frame 02 (Shared Portrait Frame)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Rob Tuytel, Rico Cilliers · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>35,102 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Groom (-15.8, 1.75, +1.1m), Bride &amp; Stage</li>
+              <li><strong>Optimization:</strong> Decimate mobile LOD ~12k tris; nest in carved teak arch</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/fancy_picture_frame_02" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s4_frm" disabled /> Approve</label><label><input type="radio" name="s4_frm" disabled /> Reject</label><label><input type="radio" name="s4_frm" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="E">
+          <div class="preview-box"><div class="client-preview"><span class="badge grp-E">E · Client Pending</span><strong>[GROOM_PORTRAIT_PLACEHOLDER]</strong><span style="font-size:0.78rem;color:var(--muted);">Scene 4 · 4:5 Portrait Plane + [GROOM_FAMILY_PLACEHOLDER]</span></div></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-E">E · Client Asset Pending</span></div>
+            <h3>Groom Actual Photograph &amp; Family Lineage</h3>
+            <ul class="meta"><li><strong>Placement:</strong> Inside Portrait Frame (-15.8, 1.75, +1.1m)</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 5: BRIDE ROOM -->
+    <section id="scene5" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 5 · Bride Room</h2>
+        <span>Scroll 0.50–0.62 · Complete Bridal Suite, Silk Drapes, Custom Diwan, Jasmine Mirror, Urli &amp; Bride Photo</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · Bridal Suite, Silk Curtains &amp; Royal Diwan</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">7m × 8m × 4.2m Warm Ivory &amp; teak room, animated champagne silk curtains &amp; custom Kanchipuram-silk diwan:</span>
+              <div class="swatch-strip">
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Fabric030.webp" alt="Fabric030" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/rosewood_veneer_02.png" alt="Rosewood Veneer 02" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png" alt="Marble 01" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Room</span></div>
+            <h3>Bridal Suite Architecture, Silk Drapes &amp; Custom Diwan</h3>
+            <ul class="meta">
+              <li><strong>License:</strong> Project-Owned (Built on CC0 PBRs)</li>
+              <li><strong>Placement:</strong> Center (+13.5, 0, -4.5m); static drapes on low tier</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s5_shell" disabled /> Approve</label><label><input type="radio" name="s5_shell" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/ornate_mirror_01.png" alt="Ornate Mirror 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Ornate Mirror 01 (Bridal &amp; Groom Dressing Mirror)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> James Ray Cock · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>14,246 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Bridal Vanity (+15.6, 1.5, -2.5m) &amp; Groom Dressing Area</li>
+              <li><strong>Optimization:</strong> Adorn crest with custom <em>malle</em> jasmine garland</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/ornate_mirror_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s5_mir" disabled /> Approve</label><label><input type="radio" name="s5_mir" disabled /> Reject</label><label><input type="radio" name="s5_mir" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/ClassicNightstand_01.png" alt="Classic Nightstand 01" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Classic Nightstand 01 (Vanity Side Table)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Kirill Sannikov · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>2,002 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Bridal Dressing Corner (+14.8, 0, -2.5m)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/ClassicNightstand_01" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s5_ns" disabled /> Approve</label><label><input type="radio" name="s5_ns" disabled /> Reject</label><label><input type="radio" name="s5_ns" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="73579baad5224296b17ce522e43d6ebc" data-title="CC0 Star Jasmine" data-thumb="https://media.sketchfab.com/models/73579baad5224296b17ce522e43d6ebc/thumbnails/1a82936acdbf420ba0cd91b6245a7c04/479cd4611b5a4821894eb4b00a6aa0ee.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0 · dl=True</span></div>
+            <h3>CC0 Star Jasmine (Malle Garland Source)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>ffishAsia-and-floraZia</code> · <strong>CC0 Public Domain</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>588,517 raw faces</strong> · GLTF</li>
+              <li><strong>Placement:</strong> Mirror, Doorway, Corridor &amp; Mandap Jasmine Strings</li>
+              <li><strong>Optimization:</strong> <strong>MANDATORY</strong> bake in Blender to ≤300-tri alpha strips</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/cc0-star-jasmine-73579baad5224296b17ce522e43d6ebc" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s5_jas" disabled /> Approve</label><label><input type="radio" name="s5_jas" disabled /> Reject</label><label><input type="radio" name="s5_jas" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="E">
+          <div class="preview-box"><div class="client-preview"><span class="badge grp-E">E · Client Pending</span><strong>[BRIDE_PORTRAIT_PLACEHOLDER]</strong><span style="font-size:0.78rem;color:var(--muted);">Scene 5 · 4:5 Portrait Plane + [BRIDE_FAMILY_PLACEHOLDER]</span></div></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-E">E · Client Asset Pending</span></div>
+            <h3>Bride Actual Photograph &amp; Family Lineage</h3>
+            <ul class="meta"><li><strong>Placement:</strong> Inside Shared Portrait Frame (+16.2, 1.75, -5.9m)</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 6: WEDDING JOURNEY CORRIDOR -->
+    <section id="scene6" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 6 · Wedding Journey Corridor</h2>
+        <span>Scroll 0.62–0.76 · Complete 26m Corridor, Pillars, Arches, Ceiling, Lamps, Florals &amp; Floor Details</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · 7× Instanced South Indian Colonnade Bays</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">3.6m × 26m corridor with carved stone/teak arches, beam ceiling &amp; granite/marble floor inlay:</span>
+              <div class="swatch-strip">
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/large_sandstone_blocks.png" alt="Sandstone" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/granite_tile.png" alt="Granite" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Corridor</span></div>
+            <h3>Colonnade Arch Bay, Beam Ceiling &amp; Floor Detail (×7 Instanced)</h3>
+            <ul class="meta">
+              <li><strong>Placement:</strong> X=0, Z=-12m to -36m (3.5m bay pitch)</li>
+              <li><strong>Optimization:</strong> Single InstancedMesh (1 draw call) + baked 2400K pools</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s6_bay" disabled /> Approve</label><label><input type="radio" name="s6_bay" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/brass_diya_lantern.png" alt="Brass Diya Lantern" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · CC0</span></div>
+            <h3>Brass Diya Lantern (Poly Haven)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> Bhargav Kubal · <strong>CC0 1.0</strong></li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>12,742 polys</strong> · GLTF/GLB/Blend</li>
+              <li><strong>Placement:</strong> Corridor Arch Apexes (0, 3.3, -13.5..-34.5m, ×7)</li>
+              <li><strong>Optimization:</strong> InstancedMesh + emissive flame shader (0 point lights)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://polyhaven.com/a/brass_diya_lantern" target="_blank" rel="noopener">Poly Haven Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s6_lan" disabled /> Approve</label><label><input type="radio" name="s6_lan" disabled /> Reject</label><label><input type="radio" name="s6_lan" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card warn-border" data-group="A">
+          <div class="preview-box sf-card" data-uid="81858880d8fa4ae5a0b491963b685190" data-title="Traditional Indian Brass Oil Lamp" data-thumb="https://media.sketchfab.com/models/81858880d8fa4ae5a0b491963b685190/thumbnails/d57db7dd95044e5e86a409de2e426aa0/800184b313ef452fbb5e9de081dcbf62.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Traditional Indian Brass Oil Lamp (Vilakku)</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>ahha.akhil</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>1,500,000 raw faces</strong> · GLTF</li>
+              <li><strong>Placement:</strong> Corridor Floor Deepams (±1.35m, ×14)</li>
+              <li><strong>Optimization:</strong> <strong>MANDATORY</strong> retopo ≤1.5k tris (or use 1,950-face Nilavilakku)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/traditional-indian-brass-oil-lamp-81858880d8fa4ae5a0b491963b685190" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s6_oil" disabled /> Approve</label><label><input type="radio" name="s6_oil" disabled /> Reject</label><label><input type="radio" name="s6_oil" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="A">
+          <div class="preview-box sf-card" data-uid="34299f4a63d44fca8427bbad0d66ed6f" data-title="Marsh marigold flowers low-poly" data-thumb="https://media.sketchfab.com/models/34299f4a63d44fca8427bbad0d66ed6f/thumbnails/657499e2548948c598b14a97cd9ef380/ed6dae3722454f28b439da2c60d56695.jpeg"></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-A">A · Verified 3D Model</span><span class="badge badge-ver">HTTP 200 · dl=True</span></div>
+            <h3>Marsh Marigold Flowers Low-Poly</h3>
+            <ul class="meta">
+              <li><strong>Creator / License:</strong> <code>elenaferfor</code> · <strong>CC BY 4.0</strong> (Commercial OK)</li>
+              <li><strong>Polycount &amp; Format:</strong> <strong>3,006 faces</strong> · GLTF</li>
+              <li><strong>Placement:</strong> Corridor Garlands &amp; Mandap Trim (Scenes 2, 6, 7)</li>
+              <li><strong>Optimization:</strong> Separate blossom cluster (~300 tris/instance)</li>
+            </ul>
+            <div class="card-footer">
+              <a class="source-link" href="https://sketchfab.com/3d-models/marsh-marigold-flowers-low-poly-34299f4a63d44fca8427bbad0d66ed6f" target="_blank" rel="noopener">Sketchfab Source ↗</a>
+              <div class="review-controls"><label><input type="radio" name="s6_mar" disabled /> Approve</label><label><input type="radio" name="s6_mar" disabled /> Reject</label><label><input type="radio" name="s6_mar" disabled /> Replace</label></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 7: GRAND COUPLE REVEAL AND MANDAP -->
+    <section id="scene7" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 7 · Grand Couple Reveal and Mandap</h2>
+        <span>Scroll 0.76–0.89 · Traditional Telugu Mandap, Carved Pillars, Canopy, Raised Dais, Lamps, Bells, Couple Reveal</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="D">
+          <div class="preview-box">
+            <div class="custom-preview">
+              <strong style="color:var(--champagne);">Custom Blender Build · Traditional Telugu Mandap &amp; Raised Wedding Dais</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">6.5×6.5×5.8m 4-pillar carved mandap, jasmine/marigold canopy, 8×5×0.45m stepped marble dais &amp; reflecting water apron:</span>
+              <div class="swatch-strip">
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Marble012.webp" alt="Marble012" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak" />
+                <img src="https://cdn.polyhaven.com/asset_img/thumbs/velour_velvet.png" alt="Maroon" />
+                <img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Fabric030.webp" alt="Fabric030" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-D">D · Custom Blender</span><span class="badge badge-ver">Complete Mandap + Dais</span></div>
+            <h3>Telugu Mandap, Floral Canopy, Raised Dais &amp; Couple Arch</h3>
+            <ul class="meta">
+              <li><strong>Placement:</strong> Z=-56.0m; uses verified <code>Puja Ghanti</code> bells, <code>Nilavilakku</code> lamps, <code>brass_vase_03</code> urns &amp; baked jasmine/marigold</li>
+              <li><strong>Restriction:</strong> Zero unconfirmed ritual props invented</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">Custom Blender 4.x</span>
+              <div class="review-controls"><label><input type="radio" name="s7_man" disabled /> Approve</label><label><input type="radio" name="s7_man" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="C">
+          <div class="preview-box">
+            <div class="proc-preview">
+              <strong style="color:var(--champagne);">Procedural Three.js + React · Couple Reveal, Water Reflection &amp; Live Countdown</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Reflecting pool ripple shader, step cove glow, timezone-aware live countdown &amp; Couple Memories CTA trigger</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-C">C · Procedural 3D + UI</span></div>
+            <h3>Couple Reveal Lighting, Reflecting Pool &amp; Live Countdown Composition</h3>
+            <ul class="meta"><li><strong>Placement:</strong> Scene 7 Stage &amp; HUD Overlay</li></ul>
+          </div>
+        </article>
+
+        <article class="card" data-group="E">
+          <div class="preview-box"><div class="client-preview"><span class="badge grp-E">E · Client Pending</span><strong>[COUPLE_PORTRAIT_PLACEHOLDER]</strong><span style="font-size:0.78rem;color:var(--muted);">[WEDDING_DATETIME_ISO] + [WEDDING_TIMEZONE] + [WEDDING_MESSAGE_PLACEHOLDER]</span></div></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-E">E · Client Asset Pending</span></div>
+            <h3>Hero Couple Photo, Wedding Date/Timezone &amp; Blessing Quote</h3>
+            <ul class="meta"><li><strong>Placement:</strong> Stage Arch (0, 2.35, -57.8m) &amp; Countdown HUD</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SCENE 8: GUEST INTERACTION -->
+    <section id="scene8" class="scene-block">
+      <div class="scene-header">
+        <h2>Scene 8 · Guest Interaction</h2>
+        <span>Scroll 0.89–1.00 · Memories Gallery Layout, Photo Frames, Guest Wishes (No RSVP), Get Directions, Thank-You &amp; Replay</span>
+      </div>
+      <div class="grid">
+
+        <article class="card" data-group="C">
+          <div class="preview-box">
+            <div class="proc-preview">
+              <strong style="color:var(--champagne);">Elevated 3D Terrace Backdrop + React Pavilion UI</strong>
+              <span style="font-size:0.78rem;color:var(--muted);">Reuses Scene 7 Mandap &amp; Stage from (4.5, 4.4, -40) behind glassmorphic Dark Brown/Maroon cards for Memories Gallery, Guest Wishes (NO RSVP), Get Directions &amp; Replay</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-C">C · 3D Backdrop + React UI</span><span class="badge badge-ver">Complete Composition</span></div>
+            <h3>Memories Gallery, Photo Frames, Guest Wishes, Directions &amp; Replay</h3>
+            <ul class="meta">
+              <li><strong>Zero Extra 3D Weight:</strong> Reuses Scene 7 Mandap + optional 3k-tri terrace balustrade (Group D)</li>
+              <li><strong>Hard Constraint:</strong> Strictly NO RSVP, attendance, or guest-count fields</li>
+              <li><strong>Optimization:</strong> Couple Memories photos/videos lazy-loaded only on tap</li>
+            </ul>
+            <div class="card-footer">
+              <span style="color:var(--muted);">React + Three.js Composition</span>
+              <div class="review-controls"><label><input type="radio" name="s8_ui" disabled /> Approve</label><label><input type="radio" name="s8_ui" disabled /> Reject</label></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-group="E">
+          <div class="preview-box"><div class="client-preview"><span class="badge grp-E">E · Client Pending</span><strong>[COUPLE_MEMORIES_MEDIA] + Venue Coordinates</strong><span style="font-size:0.78rem;color:var(--muted);">Pre-wedding, Engagement, Memories + [VENUE_ADDRESS] / [VENUE_LAT],[VENUE_LNG]</span></div></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-E">E · Client Asset Pending</span></div>
+            <h3>Client Memories Photos/Videos, Venue GPS &amp; Thank-You Message</h3>
+            <ul class="meta"><li><strong>Placement:</strong> Scene 8 Memories Modal, Directions Launcher &amp; Thank-You Screen</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- VERIFIED CC0 MATERIALS & HDRIS -->
+    <section id="materials" class="scene-block">
+      <div class="scene-header">
+        <h2>Verified CC0 PBR Materials &amp; Twilight HDRIs (Category B)</h2>
+        <span>Every Thumbnail Verified HTTP 200 · Public Domain Commercial CC0 · 2K Desktop / 1K Mobile KTX2</span>
+      </div>
+      <div class="material-grid">
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/teak_veneer.png" alt="Teak Veneer" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Wood</span></div><h3>Teak Veneer</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/teak_veneer" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/rosewood_veneer_02.png" alt="Rosewood Veneer 02" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Wood</span></div><h3>Rosewood Veneer 02</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/rosewood_veneer_02" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/granite_tile.png" alt="Granite Tile" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Stone</span></div><h3>Granite Tile</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/granite_tile" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/patterned_terracotta_tiling.png" alt="Patterned Terracotta" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Tile</span></div><h3>Patterned Terracotta</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/patterned_terracotta_tiling" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/large_sandstone_blocks.png" alt="Sandstone" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Stone</span></div><h3>Large Sandstone Blocks</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/large_sandstone_blocks" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/marble_01.png" alt="Marble 01" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Marble</span></div><h3>Marble 01</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/marble_01" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Marble012.webp" alt="Marble012" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Marble</span></div><h3>Marble 012 (White Veined)</h3><div class="card-footer"><a class="source-link" href="https://ambientcg.com/view?id=Marble012" target="_blank" rel="noopener">ambientCG ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Marble006.webp" alt="Marble006" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Stone</span></div><h3>Marble 006 (Pool Trim)</h3><div class="card-footer"><a class="source-link" href="https://ambientcg.com/view?id=Marble006" target="_blank" rel="noopener">ambientCG ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/velour_velvet.png" alt="Velour Velvet" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Fabric</span></div><h3>Velour Velvet (#4A0E1C)</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/velour_velvet" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Fabric030.webp" alt="Fabric030" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Fabric</span></div><h3>Fabric 030 (Silk Base)</h3><div class="card-footer"><a class="source-link" href="https://ambientcg.com/view?id=Fabric030" target="_blank" rel="noopener">ambientCG ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal034.webp" alt="Metal034" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Gold</span></div><h3>Metal 034 (Smooth Gold)</h3><div class="card-footer"><a class="source-link" href="https://ambientcg.com/view?id=Metal034" target="_blank" rel="noopener">ambientCG ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://acg-media.struffelproductions.com/file/ambientCG-Web/media/thumbnail/2048-WEBP/Metal007.webp" alt="Metal007" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 Brass</span></div><h3>Metal 007 (Antique Brass)</h3><div class="card-footer"><a class="source-link" href="https://ambientcg.com/view?id=Metal007" target="_blank" rel="noopener">ambientCG ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/evening_museum_courtyard.png" alt="Evening Museum Courtyard" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 HDRI</span></div><h3>Evening Museum Courtyard</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/evening_museum_courtyard" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+        <article class="card material-card" data-group="B"><div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/twilight_sunset.png" alt="Twilight Sunset" /></div><div class="card-body"><div class="badges"><span class="badge grp-B">B · CC0 HDRI</span></div><h3>Twilight Sunset</h3><div class="card-footer"><a class="source-link" href="https://polyhaven.com/a/twilight_sunset" target="_blank" rel="noopener">Poly Haven ↗</a><input type="checkbox" disabled /></div></div></article>
+      </div>
+    </section>
+
+    <!-- QUARANTINED / BROKEN / REJECTED AUDIT -->
+    <section id="quarantine" class="scene-block">
+      <div class="scene-header">
+        <h2>Group F · Non-Downloadable, Culturally Unsuitable &amp; Broken-ID Audit</h2>
+        <span>Transparent Audit Log — Never Silently Substituted</span>
+      </div>
+      <div class="grid" style="margin-bottom:1.5rem;">
+        <article class="card reject-border" data-group="F">
+          <div class="preview-box"><img src="https://media.sketchfab.com/models/ebc00d155d274527ba990ae1d9bc1d6a/thumbnails/e69314720cf44259aa2c5a873ac1c6d1/1024x576.jpeg" alt="Traditional Pillars from a south Indian home" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-F">F · Not Downloadable (dl=False)</span></div>
+            <h3>Traditional Pillars from a south Indian home</h3>
+            <ul class="meta"><li><strong>Reason:</strong> Verified <code>isDownloadable: false</code> on Sketchfab API. Visual reference only; replaced with downloadable <code>Hindu Temple Pillar</code>.</li></ul>
+          </div>
+        </article>
+        <article class="card reject-border" data-group="F">
+          <div class="preview-box"><img src="https://media.sketchfab.com/models/fdb11ee1198e40b087e39be1d3002cc8/thumbnails/7a1e0103e24b45bc87f7a138739cd900/20ebc4286abd4de4b89459d7b4950a3d.jpeg" alt="Temple pillars from Kerala" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-F">F · Not Downloadable (dl=False)</span></div>
+            <h3>Temple pillars from Kerala</h3>
+            <ul class="meta"><li><strong>Reason:</strong> Verified <code>isDownloadable: false</code>, Standard license (500k faces).</li></ul>
+          </div>
+        </article>
+        <article class="card reject-border" data-group="F">
+          <div class="preview-box"><img src="https://media.sketchfab.com/models/5d35c9fd2c6f4a909b2cdd96628ff379/thumbnails/67b733f678db4de886c5c17d3da70876/e56790567fb6490f8e7a84809a4ba5f5.jpeg" alt="Lehariya Gate Jaipur" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-F">F · Wrong Region &amp; dl=False</span></div>
+            <h3>Lehariya Gate, City Palace of Jaipur</h3>
+            <ul class="meta"><li><strong>Reason:</strong> Rajasthani motif + <code>isDownloadable: false</code>.</li></ul>
+          </div>
+        </article>
+        <article class="card reject-border" data-group="F">
+          <div class="preview-box"><img src="https://cdn.polyhaven.com/asset_img/thumbs/brass_pot_02.png" alt="Brass Pot 02" /></div>
+          <div class="card-body">
+            <div class="badges"><span class="badge grp-F">F · Culturally Unsuitable</span></div>
+            <h3>Brass Pot 02, WoodenTable_02, vintage_day_bed, ceramic_vase_01, modern_arm_chair_01, Lantern_01, potted_plant_01</h3>
+            <ul class="meta"><li><strong>Reason:</strong> Rustic cooking-pot/table, worn daybed, Scandinavian, or heavy generic props replaced by verified Telugu/royal alternatives above.</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <table class="broken-log">
+        <thead>
+          <tr><th>Purged Broken UID / ID</th><th>Previous Label</th><th>Live API Finding</th><th>Verified Replacement / Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>chandelier_01</code>, <code>arm_chair_01</code>, <code>sofa_01</code>, <code>lantern_01</code></td><td>Lowercase Poly Haven IDs</td><td>HTTP 404 (Case-sensitive)</td><td>Fixed to <code>Chandelier_01</code>, <code>ArmChair_01</code>, <code>Sofa_01</code>, <code>Lantern_01</code> (all HTTP 200)</td></tr>
+          <tr><td><code>9a910aa2bfb4458b8f88fba75cbca630</code></td><td>Kerala Lamp Nilavilakku</td><td>HTTP 404 on Sketchfab API</td><td>Corrected to verified UID <code>08bf16615d7945ac9f457ac6b359f584</code> (<code>dl=True</code>, 1,950 faces)</td></tr>
+          <tr><td><code>7f310d6411514781b0a88bf2e2b347ec</code></td><td>Puja Ghanti</td><td>HTTP 404 on Sketchfab API</td><td>Corrected to verified UID <code>7f310d66a1ab485fa932d7f62e4e8b79</code> (<code>dl=True</code>, 68,716 faces)</td></tr>
+          <tr><td><code>37fef15bca1b4395b2d87e0766a5c2d3</code></td><td>Antique Brass Chandelier</td><td>HTTP 404 on Sketchfab API</td><td>Real UID is <code>37fef15fa378484085db6b8a5da4f523</code> (562k faces, heavy)</td></tr>
+          <tr><td><code>0cda54e6...</code>, <code>c3934f04...</code>, <code>a2ecfa23...</code>, <code>1a978255...</code>, <code>f9674656...</code>, <code>ddd7672d...</code>, <code>6316279f...</code>, <code>26c5057b...</code>, <code>7cea777b...</code></td><td>Unverified search UIDs</td><td>HTTP 404 on Sketchfab API</td><td>Purged completely; replaced with live-verified <code>dl=True</code> assets above</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Mount verified direct Sketchfab HTTP 200 thumbnails + single-slot 3D viewer on click
+    let activeIframeBox = null;
+    document.querySelectorAll('.sf-card').forEach(box => {
+      const uid = box.dataset.uid;
+      const title = box.dataset.title || '3D Model';
+      const thumb = box.dataset.thumb;
+      renderThumb(box, uid, title, thumb);
+    });
+
+    function renderThumb(box, uid, title, thumb) {
+      box.innerHTML = `
+        <img src="${thumb}" alt="${title}" onerror="this.parentElement.innerHTML='<div class=\\'sf-fallback-msg\\'><strong>${title}</strong><br>Preview offline — click Inspect 3D or Sketchfab link below.<div style=\\'margin-top:0.45rem;\\'><button class=\\'sf-3d-btn\\' type=\\'button\\'>Inspect 3D ↻</button></div></div>';this.parentElement?.querySelector?.('.sf-3d-btn')?.addEventListener('click',()=>mountViewer(box,uid,title,thumb));" />
+        <div class="sf-overlay-actions">
+          <button class="sf-3d-btn" type="button">Inspect 3D ↻</button>
+        </div>`;
+      const btn = box.querySelector('.sf-3d-btn');
+      if (btn) btn.addEventListener('click', () => mountViewer(box, uid, title, thumb));
+    }
+
+    function mountViewer(box, uid, title, thumb) {
+      if (activeIframeBox && activeIframeBox !== box && activeIframeBox._restore) {
+        activeIframeBox._restore();
+      }
+      box._restore = () => renderThumb(box, uid, title, thumb);
+      activeIframeBox = box;
+      box.innerHTML = `
+        <iframe title="${title}" src="https://sketchfab.com/models/${uid}/embed?autostart=1&ui_theme=dark&dnt=1" allow="autoplay; fullscreen; xr-spatial-tracking"></iframe>
+        <div class="sf-overlay-actions">
+          <button class="sf-3d-btn" type="button">Close 3D ✕</button>
+        </div>`;
+      box.querySelector('.sf-3d-btn').addEventListener('click', () => {
+        box._restore();
+        activeIframeBox = null;
+      });
+    }
+
+    // Group filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && c.dataset.group !== f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
